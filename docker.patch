@@ -1,0 +1,66 @@
+diff --git a/.dockerignore b/.dockerignore
+new file mode 100644
+index 0000000..585b6ac
+--- /dev/null
++++ b/.dockerignore
+@@ -0,0 +1,6 @@
++*
++!*.py
++!*.json
++!requirements.txt
++!static/
++!static/**
+diff --git a/Dockerfile b/Dockerfile
+new file mode 100644
+index 0000000..1cd6c20
+--- /dev/null
++++ b/Dockerfile
+@@ -0,0 +1,11 @@
++FROM python:3.12-slim
++WORKDIR /app
++ENV PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4
++RUN pip install --no-cache-dir uv==0.13.15 --timeout 120 --disable-pip-version-check
++RUN --mount=type=cache,target=/root/.cache/uv uv pip install --system torch==2.6.0+cpu torchvision==0.21.0+cpu --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
++COPY requirements.txt .
++RUN --mount=type=cache,target=/root/.cache/uv echo 'setuptools==75.8.0' > /tmp/build.txt && uv pip install --system --build-constraint /tmp/build.txt setuptools==75.8.0 -r requirements.txt && uv pip uninstall --system opencv-python && uv pip install --system --reinstall opencv-python-headless
++COPY *.py *.json ./
++COPY static static/
++CMD ["uvicorn","server:app","--host","0.0.0.0","--port","8765"]
++
+diff --git a/docker-compose.yml b/docker-compose.yml
+new file mode 100644
+index 0000000..554f074
+--- /dev/null
++++ b/docker-compose.yml
+@@ -0,0 +1,18 @@
++services:
++  web:
++    build: .
++    healthcheck:
++      test: ["CMD", "python", "-c", "import json, urllib.request as u; assert json.load(u.urlopen('http://127.0.0.1:8765/api/health'))['classifier_loaded']"]
++      start_period: 2m
++      interval: 15s
++      timeout: 5s
++    ports:
++      - "127.0.0.1:8765:8765"
++    environment:
++      ECOVISION_DB: /data/ecovision_stats.db
++    volumes:
++      - data:/data
++      - ~/.cache/modelscope:/root/.cache/modelscope
++volumes:
++  data:
++
+diff --git a/server.py b/server.py
+index fbdb753..7424d92 100644
+--- a/server.py
++++ b/server.py
+@@ -30,7 +30,7 @@ _CLASSIFIER_LOCK = threading.Lock()
+ _PENDING_TASKS = set()
+ 
+ PROJECT_ROOT = Path(__file__).parent
+-DB_PATH = PROJECT_ROOT / "ecovision_stats.db"
++DB_PATH = Path(os.getenv("ECOVISION_DB", PROJECT_ROOT / "ecovision_stats.db"))
+ STATIC_DIR = PROJECT_ROOT / "static"
+ 
+ 
