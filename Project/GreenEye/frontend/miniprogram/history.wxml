@@ -1,4 +1,4 @@
-<view wx:if="{{!history.length}}" class="empty">{{t.empty}}</view>
+<view wx:if="{{!history.length}}" class="empty">{{t.noScans}}</view>
 <block wx:for="{{history}}" wx:key="index">
   <view class="row entry" wx:if="{{tab===3 || index < 3}}">
     <text class="icon">{{item.icon}}</text>
