@@ -1,0 +1,6 @@
+*
+!*.py
+!*.json
+!requirements.txt
+!static/
+!static/**

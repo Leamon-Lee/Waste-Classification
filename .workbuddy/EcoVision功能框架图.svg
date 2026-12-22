@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4800" height="2100" viewBox="0 0 4800 2100">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7"
+          markerHeight="7" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#4572C5"/>
+  </marker>
+</defs>
+<rect width="4800" height="2100" fill="#FFFFFF"/>
+<line x1="2400" y1="450" x2="2400" y2="580" stroke="#4572C5" stroke-width="5"/>
+<line x1="930" y1="580" x2="4296" y2="580" stroke="#4572C5" stroke-width="5"/>
+<line x1="930" y1="580" x2="930" y2="700" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="2826" y1="580" x2="2826" y2="700" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="4296" y1="580" x2="4296" y2="700" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="930" y1="860" x2="930" y2="970" stroke="#4572C5" stroke-width="5"/>
+<line x1="596" y1="970" x2="1448" y2="970" stroke="#4572C5" stroke-width="5"/>
+<line x1="596" y1="970" x2="596" y2="1090" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="1448" y1="970" x2="1448" y2="1090" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="2826" y1="860" x2="2826" y2="970" stroke="#4572C5" stroke-width="5"/>
+<line x1="2216" y1="970" x2="3160" y2="970" stroke="#4572C5" stroke-width="5"/>
+<line x1="2216" y1="970" x2="2216" y2="1090" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="3160" y1="970" x2="3160" y2="1090" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="4296" y1="860" x2="4296" y2="970" stroke="#4572C5" stroke-width="5"/>
+<line x1="4296" y1="970" x2="4296" y2="1090" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="596" y1="1250" x2="596" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="228" y1="1360" x2="964" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="228" y1="1360" x2="228" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="412" y1="1360" x2="412" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="596" y1="1360" x2="596" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="780" y1="1360" x2="780" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="964" y1="1360" x2="964" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="1448" y1="1250" x2="1448" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="1264" y1="1360" x2="1632" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="1264" y1="1360" x2="1264" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="1448" y1="1360" x2="1448" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="1632" y1="1360" x2="1632" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="2216" y1="1250" x2="2216" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="2032" y1="1360" x2="2400" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="2032" y1="1360" x2="2032" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="2216" y1="1360" x2="2216" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="2400" y1="1360" x2="2400" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="3160" y1="1250" x2="3160" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="2700" y1="1360" x2="3620" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="2700" y1="1360" x2="2700" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="2884" y1="1360" x2="2884" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="3068" y1="1360" x2="3068" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="3252" y1="1360" x2="3252" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="3436" y1="1360" x2="3436" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="3620" y1="1360" x2="3620" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="4296" y1="1250" x2="4296" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="4020" y1="1360" x2="4572" y2="1360" stroke="#4572C5" stroke-width="5"/>
+<line x1="4020" y1="1360" x2="4020" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="4204" y1="1360" x2="4204" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="4388" y1="1360" x2="4388" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="4572" y1="1360" x2="4572" y2="1480" stroke="#4572C5" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1900" y="220" width="1000" height="230" fill="#4572C5"/>
+<text x="2400" y="324" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="74" font-weight="700" fill="#FFFFFF" opacity="1" letter-spacing="1">Green Eye</text>
+<text x="2400" y="390" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="400" fill="#FFFFFF" opacity="0.95" letter-spacing="3">垃圾分类识别系统</text>
+<rect x="740" y="700" width="380" height="160" fill="#4572C5"/>
+<text x="930" y="799.6" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF" opacity="1" letter-spacing="0">识别与指南</text>
+<rect x="2636" y="700" width="380" height="160" fill="#4572C5"/>
+<text x="2826" y="799.6" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF" opacity="1" letter-spacing="0">记录与统计</text>
+<rect x="4106" y="700" width="380" height="160" fill="#4572C5"/>
+<text x="4296" y="799.6" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF" opacity="1" letter-spacing="0">系统管理</text>
+<rect x="466" y="1090" width="260" height="160" fill="#4572C5"/>
+<text x="596" y="1188.9" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="54" font-weight="600" fill="#FFFFFF" opacity="1" letter-spacing="0">智能识别</text>
+<rect x="1318" y="1090" width="260" height="160" fill="#4572C5"/>
+<text x="1448" y="1188.9" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="54" font-weight="600" fill="#FFFFFF" opacity="1" letter-spacing="0">处理指南</text>
+<rect x="2086" y="1090" width="260" height="160" fill="#4572C5"/>
+<text x="2216" y="1188.9" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="54" font-weight="600" fill="#FFFFFF" opacity="1" letter-spacing="0">识别记录</text>
+<rect x="3030" y="1090" width="260" height="160" fill="#4572C5"/>
+<text x="3160" y="1188.9" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="54" font-weight="600" fill="#FFFFFF" opacity="1" letter-spacing="0">数据统计</text>
+<rect x="4166" y="1090" width="260" height="160" fill="#4572C5"/>
+<text x="4296" y="1188.9" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="54" font-weight="600" fill="#FFFFFF" opacity="1" letter-spacing="0">系统设置</text>
+<rect x="148" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="228" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="228" y="1592.8">拍</tspan>
+<tspan x="228" y="1648.8">照</tspan>
+<tspan x="228" y="1704.8">识</tspan>
+<tspan x="228" y="1760.8">别</tspan>
+</text>
+<rect x="332" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="412" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="412" y="1592.8">图</tspan>
+<tspan x="412" y="1648.8">片</tspan>
+<tspan x="412" y="1704.8">上</tspan>
+<tspan x="412" y="1760.8">传</tspan>
+</text>
+<rect x="516" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="596" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="596" y="1592.8">自</tspan>
+<tspan x="596" y="1648.8">动</tspan>
+<tspan x="596" y="1704.8">检</tspan>
+<tspan x="596" y="1760.8">测</tspan>
+</text>
+<rect x="700" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="780" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="780" y="1620.8">AI</tspan>
+<tspan x="780" y="1676.8">识</tspan>
+<tspan x="780" y="1732.8">别</tspan>
+</text>
+<rect x="884" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="964" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="964" y="1592.8">结</tspan>
+<tspan x="964" y="1648.8">果</tspan>
+<tspan x="964" y="1704.8">展</tspan>
+<tspan x="964" y="1760.8">示</tspan>
+</text>
+<rect x="1184" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="1264" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="1264" y="1592.8">分</tspan>
+<tspan x="1264" y="1648.8">类</tspan>
+<tspan x="1264" y="1704.8">知</tspan>
+<tspan x="1264" y="1760.8">识</tspan>
+</text>
+<rect x="1368" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="1448" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="1448" y="1592.8">投</tspan>
+<tspan x="1448" y="1648.8">放</tspan>
+<tspan x="1448" y="1704.8">提</tspan>
+<tspan x="1448" y="1760.8">示</tspan>
+</text>
+<rect x="1552" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="1632" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="1632" y="1592.8">物</tspan>
+<tspan x="1632" y="1648.8">品</tspan>
+<tspan x="1632" y="1704.8">提</tspan>
+<tspan x="1632" y="1760.8">示</tspan>
+</text>
+<rect x="1952" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="2032" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="2032" y="1592.8">历</tspan>
+<tspan x="2032" y="1648.8">史</tspan>
+<tspan x="2032" y="1704.8">记</tspan>
+<tspan x="2032" y="1760.8">录</tspan>
+</text>
+<rect x="2136" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="2216" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="2216" y="1592.8">今</tspan>
+<tspan x="2216" y="1648.8">日</tspan>
+<tspan x="2216" y="1704.8">计</tspan>
+<tspan x="2216" y="1760.8">数</tspan>
+</text>
+<rect x="2320" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="2400" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="2400" y="1592.8">累</tspan>
+<tspan x="2400" y="1648.8">计</tspan>
+<tspan x="2400" y="1704.8">计</tspan>
+<tspan x="2400" y="1760.8">数</tspan>
+</text>
+<rect x="2620" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="2700" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="2700" y="1592.8">时</tspan>
+<tspan x="2700" y="1648.8">间</tspan>
+<tspan x="2700" y="1704.8">筛</tspan>
+<tspan x="2700" y="1760.8">选</tspan>
+</text>
+<rect x="2804" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="2884" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="2884" y="1592.8">汇</tspan>
+<tspan x="2884" y="1648.8">总</tspan>
+<tspan x="2884" y="1704.8">指</tspan>
+<tspan x="2884" y="1760.8">标</tspan>
+</text>
+<rect x="2988" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="3068" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="3068" y="1592.8">分</tspan>
+<tspan x="3068" y="1648.8">类</tspan>
+<tspan x="3068" y="1704.8">分</tspan>
+<tspan x="3068" y="1760.8">布</tspan>
+</text>
+<rect x="3172" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="3252" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="3252" y="1592.8">每</tspan>
+<tspan x="3252" y="1648.8">日</tspan>
+<tspan x="3252" y="1704.8">趋</tspan>
+<tspan x="3252" y="1760.8">势</tspan>
+</text>
+<rect x="3356" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="3436" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="3436" y="1620.8">Top10</tspan>
+<tspan x="3436" y="1676.8">排</tspan>
+<tspan x="3436" y="1732.8">行</tspan>
+</text>
+<rect x="3540" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="3620" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="3620" y="1592.8">分</tspan>
+<tspan x="3620" y="1648.8">类</tspan>
+<tspan x="3620" y="1704.8">统</tspan>
+<tspan x="3620" y="1760.8">计</tspan>
+</text>
+<rect x="3940" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="4020" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="4020" y="1592.8">主</tspan>
+<tspan x="4020" y="1648.8">题</tspan>
+<tspan x="4020" y="1704.8">切</tspan>
+<tspan x="4020" y="1760.8">换</tspan>
+</text>
+<rect x="4124" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="4204" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="4204" y="1592.8">中</tspan>
+<tspan x="4204" y="1648.8">英</tspan>
+<tspan x="4204" y="1704.8">双</tspan>
+<tspan x="4204" y="1760.8">语</tspan>
+</text>
+<rect x="4308" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="4388" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="4388" y="1564.8">响</tspan>
+<tspan x="4388" y="1620.8">应</tspan>
+<tspan x="4388" y="1676.8">式</tspan>
+<tspan x="4388" y="1732.8">适</tspan>
+<tspan x="4388" y="1788.8">配</tspan>
+</text>
+<rect x="4492" y="1480" width="160" height="360" fill="#4572C5"/>
+<text x="4572" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="400" fill="#FFFFFF">
+<tspan x="4572" y="1592.8">运</tspan>
+<tspan x="4572" y="1648.8">行</tspan>
+<tspan x="4572" y="1704.8">状</tspan>
+<tspan x="4572" y="1760.8">态</tspan>
+</text>
+</svg>
