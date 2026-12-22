@@ -1,0 +1,5 @@
+<view class="row header">
+  <view class="title grow">{{t.tabs[tab]}}</view>
+  <button class="plain" bindtap="language">{{t.lang}}</button>
+  <button class="plain" bindtap="theme">{{dark ? '☀ '+t.light : '☾ '+t.dark}}</button>
+</view>

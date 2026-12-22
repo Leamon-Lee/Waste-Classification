@@ -1,0 +1,19 @@
+<view class="page {{dark?'dark':''}}">
+  <include src="../../header.wxml"/>
+  <input class="search" value="{{query}}" type="text" placeholder="{{t.search}}" bindinput="input" confirm-type="search"/>
+  <view class="row filters guide-filters">
+    <button class="{{!selected?'primary':''}}" bindtap="select">{{t.all}}</button>
+    <button wx:for="{{categories}}" wx:key="*this" class="{{item===selected?'primary':''}}" bindtap="select" data-category="{{item}}">{{item}}</button>
+  </view>
+  <view class="empty" wx:if="{{!list.length}}">{{t.empty}}</view>
+  <view wx:for="{{list}}" wx:key="index">
+    <view class="row entry" data-index="{{index}}" bindtap="expand">
+      <text class="icon">{{item.icon}}</text><text class="grow">{{item.display_name}}</text>
+      <text class="muted">{{item.category}}</text>{{open===index?'−':'＋'}}
+    </view>
+    <view class="box" wx:if="{{open===index}}">
+      <view class="strong">{{t.tips}}</view>
+      <view class="tip" wx:for="{{item.tips}}" wx:for-item="tip" wx:key="index">{{index+1}}　{{tip}}</view>
+    </view>
+  </view>
+</view>

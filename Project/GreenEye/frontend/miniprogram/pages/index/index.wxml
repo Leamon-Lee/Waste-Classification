@@ -1,0 +1,49 @@
+<view class="page {{dark?'dark':''}}">
+  <include src="../../header.wxml"/>
+  <view class="row summary">
+    <view class="grow" bindtap="refresh"><text class="dot {{status==='ready'?'online':''}}"></text>{{t[status]}}</view>
+    <navigator open-type="switchTab" url="/pages/stats/stats">{{t.today}} {{today}} · {{t.year}} {{year}} ›</navigator>
+  </view>
+  <view class="finder">
+    <camera wx:if="{{camera}}" class="photo" device-position="back" flash="off" bindinitdone="initialized" binderror="denied" bindstop="stop">
+      <cover-view class="caption" wx:if="{{result}}">{{result.confident?result.name:t.uncertain}} · {{result.score}}%</cover-view>
+    </camera>
+    <image wx:elif="{{path}}" class="photo" src="{{path}}" mode="aspectFit"/>
+    <view wx:else class="splash" bindtap="start">
+      <view class="leaf"><view class="vein"></view></view>
+      <view class="start">{{t.start}}</view>
+      <text>{{t.hint}}</text>
+    </view>
+    <view wx:if="{{!camera}}" class="corner tl"></view><view wx:if="{{!camera}}" class="corner br"></view>
+  </view>
+  <view class="row controls">
+    <button data-source="album" bindtap="choose" disabled="{{busy}}">{{t.album}}</button>
+    <button class="primary grow" wx:if="{{camera}}" bindtap="capture" disabled="{{!ready || busy}}">{{busy?t.busy:t.shoot}}</button>
+    <button class="primary grow" wx:else bindtap="start" disabled="{{busy}}">{{busy?t.busy:(path?t.preview:t.start)}}</button>
+    <button data-source="camera" bindtap="choose" disabled="{{busy}}">{{t.system}}</button>
+  </view>
+  <view class="row" wx:if="{{camera}}">
+    <switch color="#059669" disabled="{{!ready}}" checked="{{auto}}" bindchange="toggle"/>
+    <text class="grow muted">{{t.auto}}</text><button class="plain" bindtap="stop">{{t.close}}</button>
+  </view>
+  <view wx:if="{{error}}" class="row box">
+    <text class="grow">{{t[error]}}</text>
+    <button wx:if="{{error==='access'}}" bindtap="settings">{{t.settings}}</button>
+    <button wx:elif="{{path || ready}}" bindtap="retry">{{t.retry}}</button>
+  </view>
+  <view wx:if="{{result}}" class="box result">
+    <view class="row"><text class="title grow">{{result.confident?result.name:t.uncertain}}</text>
+      <text wx:if="{{result.confident}}">{{result.icon}} {{result.category}}</text></view>
+    <view class="row meter"><view class="track grow"><view class="fill {{result.confident?'':'warn'}}" style="width:{{result.score}}%"></view></view>{{result.score}}% · {{result.ms}} ms</view>
+    <block wx:if="{{result.choices.length}}">
+      <view class="sub">{{result.confident?t.other:t.possible}}</view>
+      <view wx:for="{{result.choices}}" wx:key="index" class="row line">
+        <text class="grow">{{item.name}}</text><view class="track small"><view class="fill" style="width:{{item.score}}%"></view></view>{{item.score}}%
+      </view>
+    </block>
+    <view wx:if="{{result.tips.length}}" class="sub">{{t.tips}} · {{result.name}}</view>
+    <view wx:for="{{result.tips}}" wx:key="index" class="tip">{{index+1}}　{{item}}</view>
+  </view>
+  <navigator class="row sub" open-type="switchTab" url="/pages/mine/mine"><text class="grow">{{t.history}} · {{history.length}}</text><text class="muted">{{t.more}} ›</text></navigator>
+  <include src="../../history.wxml"/>
+</view>

@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/guide/guide",
+    "pages/stats/stats",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "GreenEye",
+    "navigationBarBackgroundColor": "#f1f6f4",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#53655f",
+    "selectedColor": "#047857",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "Scan",
+        "iconPath": "icons/scan-line.png",
+        "selectedIconPath": "icons/scan-line-on.png"
+      },
+      {
+        "pagePath": "pages/guide/guide",
+        "text": "Guide",
+        "iconPath": "icons/book-open.png",
+        "selectedIconPath": "icons/book-open-on.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "Stats",
+        "iconPath": "icons/chart-column.png",
+        "selectedIconPath": "icons/chart-column-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "Me",
+        "iconPath": "icons/user-round.png",
+        "selectedIconPath": "icons/user-round-on.png"
+      }
+    ]
+  }
+}

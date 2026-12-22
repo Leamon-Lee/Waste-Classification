@@ -1,0 +1,6 @@
+<view class="page {{dark?'dark':''}}">
+  <include src="../../header.wxml"/>
+  <view class="sub">{{t.history}} · {{history.length}}</view>
+  <view class="muted">{{t.rule}}</view>
+  <include src="../../history.wxml"/>
+</view>

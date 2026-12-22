@@ -1,0 +1,17 @@
+**
+!server.py
+!requirements.txt
+!data/
+!data/*.json
+!frontend/
+!frontend/web/
+!frontend/web/**
+!backend/
+!backend/__init__.py
+!backend/requirements.txt
+!backend/src/
+!backend/src/**
+!backend/migrations/
+!backend/migrations/**
+**/__pycache__/
+**/*.pyc

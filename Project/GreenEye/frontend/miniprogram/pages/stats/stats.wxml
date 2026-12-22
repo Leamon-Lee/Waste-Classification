@@ -1,0 +1,47 @@
+<view class="page {{dark?'dark':''}}">
+  <include src="../../header.wxml"/>
+  <view class="row"><text class="grow muted">{{t.scope}}</text><button class="plain" bindtap="load">{{t.refresh}} ↻</button></view>
+  <view class="row filters">
+    <button wx:for="{{ranges}}" wx:key="*this" bindtap="range" data-days="{{item}}" class="grow {{days===item?'primary':''}}">{{item===1?t.today:item+t.days}}</button>
+  </view>
+  <view wx:if="{{loading}}" class="empty">{{t.loading}}</view>
+  <view wx:elif="{{failed}}" class="empty" bindtap="load">{{t.offline}} · {{t.retry}}</view>
+  <block wx:else>
+    <view class="muted">{{dates}}</view>
+    <view class="row numbers">
+      <view class="grow"><view class="title">{{total}}</view>{{t.total}}</view>
+      <view class="grow"><view class="title">{{top.length}}</view>{{t.items}}</view>
+      <view class="grow"><view class="title">{{categories.length}}</view>{{t.types}}</view>
+    </view>
+    <navigator wx:if="{{!total}}" open-type="switchTab" url="/pages/index/index" class="empty">{{t.empty}} · {{t.shoot}} ›</navigator>
+    <block wx:else>
+      <view class="box">
+        <view class="strong">{{t.chart}}</view>
+        <view class="row distribution">
+          <canvas type="2d" id="ring" class="ring"></canvas>
+          <view class="grow">
+            <view wx:for="{{categories}}" wx:key="category" class="category">
+              <view class="row"><text class="grow">{{item.icon}} {{item.category}}</text>{{item.count}} · {{item.pct}}%</view>
+              <view class="track"><view class="fill" style="background:{{item.color}};width:{{item.pct}}%"></view></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="sub">{{t.trend}}</view>
+      <scroll-view scroll-x="{{true}}" scroll-into-view="{{endBar}}" class="bars">
+        <view wx:for="{{daily}}" wx:key="date" class="bar" id="day{{index}}">
+          <view class="barSpace"><view class="column" style="height:{{item.height}}%"><text class="count">{{item.count}}</text></view></view>
+          {{item.date}}
+        </view>
+      </scroll-view>
+      <view class="sub">{{t.top}}</view>
+      <view class="row entry" wx:for="{{top}}" wx:key="label">
+        <text class="rank">{{index+1}}</text>
+        <view class="grow">
+          <view class="row"><text class="grow">{{item.display_name}}</text><text class="muted">{{item.category}}</text></view>
+          <view class="track"><view class="fill" style="width:{{item.pct}}%"></view></view>
+        </view>{{item.count}}
+      </view>
+    </block>
+  </block>
+</view>

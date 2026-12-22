@@ -1,0 +1,8 @@
+<view wx:if="{{!history.length}}" class="empty">{{t.empty}}</view>
+<block wx:for="{{history}}" wx:key="index">
+  <view class="row entry" wx:if="{{tab===3 || index < 3}}">
+    <text class="icon">{{item.icon}}</text>
+    <view class="grow"><view>{{item.name}}</view><text class="muted">{{item.time}}</text></view>
+    <view class="right">{{item.score}}%<view class="muted">{{item.category}}</view></view>
+  </view>
+</block>
