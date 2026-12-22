@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2800" height="1250" viewBox="0 0 2800 1250">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#344A72"/>
+  </marker>
+</defs>
+<rect width="2800" height="1250" fill="#FFFFFF"/>
+<text x="80" y="90" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="56" font-weight="800" fill="#1F3864">GreenEye 顶层数据流图</text>
+<text x="2720" y="90" text-anchor="end" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="500" fill="#6B7C93">Level 0</text>
+<rect x="110" y="450" width="440" height="300" rx="10" fill="#70AD47"/>
+<text x="330" y="570" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="50" font-weight="700" fill="#FFFFFF">普通用户</text>
+<text x="330" y="640" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="400" fill="#F2FAEE">Web 端 / 微信小程序</text>
+<rect x="2250" y="450" width="440" height="300" rx="10" fill="#70AD47"/>
+<text x="2470" y="570" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="50" font-weight="700" fill="#FFFFFF">AI 识别模型</text>
+<text x="2470" y="640" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="400" fill="#F2FAEE">ConvNeXt-Base</text>
+<rect x="920" y="400" width="960" height="400" rx="70" fill="#4472C4"/>
+<circle cx="985" cy="465" r="34" fill="#FFFFFF"/>
+<text x="985" y="480" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="40" font-weight="800" fill="#4472C4">0</text>
+<text x="1400" y="580" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="60" font-weight="800" fill="#FFFFFF">GreenEye</text>
+<text x="1400" y="650" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">垃圾分类识别系统</text>
+<text x="1400" y="720" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="32" font-weight="400" fill="#E8F0FF">识别 · 指南 · 统计</text>
+<line x1="550" y1="520" x2="920" y2="520" stroke="#344A72" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="735" y="492" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="32" font-weight="500" fill="#263A5A">图片、语言、天数</text>
+<line x1="920" y1="690" x2="550" y2="690" stroke="#344A72" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="735" y="742" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="32" font-weight="500" fill="#263A5A">识别结果、指南、统计</text>
+<line x1="1880" y1="520" x2="2250" y2="520" stroke="#344A72" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="2065" y="492" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="32" font-weight="500" fill="#263A5A">待识别图像</text>
+<line x1="2250" y1="690" x2="1880" y2="690" stroke="#344A72" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="2065" y="742" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="32" font-weight="500" fill="#263A5A">候选标签、置信度</text>
+<rect x="130" y="990" width="34" height="26" rx="4" fill="#70AD47"/>
+<text x="180" y="1014" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#44546A">外部实体</text>
+<rect x="440" y="990" width="34" height="26" rx="12" fill="#4472C4"/>
+<text x="490" y="1014" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#44546A">加工</text>
+<line x1="700" y1="1004" x2="790" y2="1004" stroke="#344A72" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="812" y="1014" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#44546A">数据流</text>
+<text x="2720" y="1180" text-anchor="end" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#6A7B90">说明：AI 识别模型作为外部支撑角色，参与模型推理并返回候选结果。</text>
+</svg>
