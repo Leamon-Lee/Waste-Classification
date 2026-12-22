@@ -6,20 +6,25 @@
   </view>
   <view class="finder">
     <camera wx:if="{{camera}}" class="photo" device-position="back" flash="off" bindinitdone="initialized" binderror="denied" bindstop="stop">
-      <cover-view class="caption" wx:if="{{result}}">{{result.confident?result.name:t.uncertain}} · {{result.score}}%</cover-view>
+      <cover-view wx:if="{{busy}}" class="beam"></cover-view>
+      <cover-view class="caption" wx:if="{{result && !busy}}">{{result.confident?result.name:t.uncertain}} · {{result.score}}%</cover-view>
     </camera>
     <image wx:elif="{{path}}" class="photo" src="{{path}}" mode="aspectFit"/>
-    <view wx:else class="splash" bindtap="start">
-      <view class="leaf"><view class="vein"></view></view>
-      <view class="start">{{t.start}}</view>
+    <view wx:else class="splash" aria-role="button" aria-label="{{t.start}}" bindtap="start">
+      <view class="orbit" aria-hidden="true"><view class="orbit-path"><view class="satellite"></view></view></view>
+      <view class="orbit second" aria-hidden="true"><view class="orbit-path"><view class="satellite"></view></view></view>
+      <view class="shadow"></view>
+      <image class="mascot" src="/icons/mascot.png" mode="aspectFit" aria-hidden="true"/>
+      <view class="start">{{t.question}}</view>
       <text>{{t.hint}}</text>
     </view>
-    <view wx:if="{{!camera}}" class="corner tl"></view><view wx:if="{{!camera}}" class="corner br"></view>
+    <view wx:if="{{busy && !camera}}" class="beam"></view>
+    <block wx:if="{{!camera}}"><view class="corner tl"></view><view class="corner tr"></view><view class="corner bl"></view><view class="corner br"></view></block>
   </view>
   <view class="row controls">
     <button data-source="album" bindtap="choose" disabled="{{busy}}">{{t.album}}</button>
     <button class="primary grow" wx:if="{{camera}}" bindtap="capture" disabled="{{!ready || busy}}">{{busy?t.busy:t.shoot}}</button>
-    <button class="primary grow" wx:else bindtap="start" disabled="{{busy}}">{{busy?t.busy:(path?t.preview:t.start)}}</button>
+    <button class="primary grow launch" wx:else bindtap="start" disabled="{{busy}}">{{busy?t.busy:(path?t.preview:t.start)}}</button>
     <button data-source="camera" bindtap="choose" disabled="{{busy}}">{{t.system}}</button>
   </view>
   <view class="row" wx:if="{{camera}}">
@@ -32,9 +37,10 @@
     <button wx:elif="{{path || ready}}" bindtap="retry">{{t.retry}}</button>
   </view>
   <view wx:if="{{result}}" class="box result">
+    <view class="row result-head"><text class="grow">{{t.outcome}}</text><button class="plain" wx:if="{{!camera}}" bindtap="reset">{{t.again}} ↻</button></view>
     <view class="row"><text class="title grow">{{result.confident?result.name:t.uncertain}}</text>
       <text wx:if="{{result.confident}}">{{result.icon}} {{result.category}}</text></view>
-    <view class="row meter"><view class="track grow"><view class="fill {{result.confident?'':'warn'}}" style="width:{{result.score}}%"></view></view>{{result.score}}% · {{result.ms}} ms</view>
+    <view class="row meter"><view class="track grow"><view class="fill {{result.confident?'':'warn'}}" style="width:{{result.score}}%"></view></view>{{result.score}}%<text wx:if="{{result.ms!=null}}">· {{result.ms}} ms</text></view>
     <block wx:if="{{result.choices.length}}">
       <view class="sub">{{result.confident?t.other:t.possible}}</view>
       <view wx:for="{{result.choices}}" wx:key="index" class="row line">
@@ -44,6 +50,15 @@
     <view wx:if="{{result.tips.length}}" class="sub">{{t.tips}} · {{result.name}}</view>
     <view wx:for="{{result.tips}}" wx:key="index" class="tip">{{index+1}}　{{item}}</view>
   </view>
-  <navigator class="row sub" open-type="switchTab" url="/pages/mine/mine"><text class="grow">{{t.history}} · {{history.length}}</text><text class="muted">{{t.more}} ›</text></navigator>
+  <block wx:if="{{!camera && !result && !busy}}">
+    <navigator class="row sub" open-type="switchTab" url="/pages/guide/guide"><text class="grow">{{t.guide}}</text><text class="muted">{{t.more}} ›</text></navigator>
+    <view class="row bins">
+      <button wx:for="{{t.bins}}" wx:key="*this" class="bin bin{{index}}" hover-class="lift" hover-stay-time="160" data-category="{{item}}" bindtap="guide" aria-label="{{item}}">
+        <view class="lid"></view><view class="can"><view></view><view></view></view>
+        {{t.shortBins[index]}}
+      </button>
+    </view>
+  </block>
+  <navigator class="row sub" open-type="switchTab" url="/pages/mine/mine"><text class="grow">{{t.recent}}</text><text class="muted">{{t.more}} ›</text></navigator>
   <include src="../../history.wxml"/>
 </view>

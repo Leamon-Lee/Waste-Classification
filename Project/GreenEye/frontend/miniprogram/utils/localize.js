@@ -22,5 +22,5 @@ module.exports = function localize(item, en) {
     const match = lookup(c, en)
     return match ? {...c,name:match.display_name} : c
   })
-  return {...item, name:guide.display_name, category:guide.category, choices, tips:guide.tips}
+  return {...item, icon:guide.icon, name:guide.display_name, category:guide.category, choices, tips:guide.tips}
 }

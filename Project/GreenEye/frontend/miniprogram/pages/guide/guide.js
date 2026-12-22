@@ -4,7 +4,14 @@ const catalog = require('../../utils/catalog')
 Page({
   ...ui,
   data: { tab: 1, categories: [], selected: '', query: '', open: -1, list: [] },
-  onShow() { this.sync() },
+  onShow() {
+    this.sync()
+    const app = getApp()
+    if (app.guideCategory) {
+      this.filter('', app.guideCategory)
+      app.guideCategory = ''
+    }
+  },
   localize() {
     this.guides = catalog[this.data.en ? 'en' : 'zh']
     this.setData({ categories: Array.from(new Set(this.guides.map(g => g.category))) })

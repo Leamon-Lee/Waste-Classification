@@ -4,7 +4,7 @@
   <view class="row filters">
     <button wx:for="{{ranges}}" wx:key="*this" bindtap="range" data-days="{{item}}" class="grow {{days===item?'primary':''}}">{{item===1?t.today:item+t.days}}</button>
   </view>
-  <view wx:if="{{loading}}" class="empty">{{t.loading}}</view>
+  <view wx:if="{{loading}}" class="empty loading">{{t.loading}}</view>
   <view wx:elif="{{failed}}" class="empty" bindtap="load">{{t.offline}} · {{t.retry}}</view>
   <block wx:else>
     <view class="muted">{{dates}}</view>
@@ -30,7 +30,7 @@
       <view class="sub">{{t.trend}}</view>
       <scroll-view scroll-x="{{true}}" scroll-into-view="{{endBar}}" class="bars">
         <view wx:for="{{daily}}" wx:key="date" class="bar" id="day{{index}}">
-          <view class="barSpace"><view class="column" style="height:{{item.height}}%"><text class="count">{{item.count}}</text></view></view>
+          <view class="barSpace"><view class="column" style="height:{{item.height}}%;animation-delay:{{index%7*48}}ms"><text class="count">{{item.count}}</text></view></view>
           {{item.date}}
         </view>
       </scroll-view>
