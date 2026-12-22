@@ -95,8 +95,9 @@ Page({
       else this.pendingPath = path
     } catch (err) {
       if (!/cancel/.test(err.errMsg || '')) {
-        console.warn('Media selection failed', err.errMsg || err.message)
-        this.setData({ error: 'readError' })
+        const error = api.mediaError(err, 'readError')
+        console.warn('Media selection failed', this.data.t[error])
+        this.setData({ error })
       }
     }
   },
@@ -113,6 +114,7 @@ Page({
         const camera = wx.createCameraContext()
         const photo = await api.call(camera.takePhoto.bind(camera), { quality: 'normal' })
         path = photo.tempImagePath
+        if (!path) throw Error('captureFailed')
       }
       if (!active()) return
       const result = require('../../utils/localize')(format(await api.predict(path, active)), this.data.en)
@@ -127,8 +129,11 @@ Page({
       clearTimeout(this.updateTimer)
       this.updateTimer = setTimeout(() => this.refresh(), 450)
     } catch (err) {
-      if (active()) this.setData({ auto: false, result: null, error: ['large','readError','failed'].includes(err.message)
-        ? err.message : 'offline' })
+      if (!active()) return
+      const fallback = path ? 'failed' : 'captureFailed'
+      const error = err && ['large','readError','failed','loginRequired','offline'].includes(err.message)
+        ? err.message : api.mediaError(err, fallback)
+      this.setData({ auto: false, result: null, error })
     } finally {
       if (active()) {
         this.job = null

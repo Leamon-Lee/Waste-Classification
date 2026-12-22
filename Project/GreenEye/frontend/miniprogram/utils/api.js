@@ -1,6 +1,11 @@
 const { get } = require('./ui')
 const { baseURL } = require('../config')
 
+function mediaError(err, fallback) {
+  const message = err && (err.errMsg || err.message) || ''
+  return /login is required|access_token missing/i.test(message) ? 'loginRequired' : fallback
+}
+
 function call(api, options) {
   return new Promise((resolve, reject) => {
     api({ ...options, success: resolve, fail: reject })
@@ -12,7 +17,7 @@ async function request(path, data) {
     url: baseURL + path + (path.includes('?') ? '&' : '?') + 'lang=' + (get('lang','en') === 'zh' ? 'zh' : 'en'), method: data ? 'POST' : 'GET',
     data: data || {}, timeout: 60000,
     header: { 'content-type': 'application/json' }
-  })
+  }).catch(err => { throw Error(mediaError(err, 'offline')) })
   if (res.statusCode === 413) throw Error('large')
   if (res.statusCode !== 200 || !res.data) throw Error('failed')
   return res.data
@@ -30,7 +35,7 @@ async function predict(filePath, active) {
       const compressed = await call(wx.compressImage, { src: filePath, quality: 65 })
       image = (await read(compressed.tempFilePath)).data
     }
-  } catch (e) { throw Error('readError') }
+  } catch (e) { throw Error(mediaError(e, 'readError')) }
   return predictBase64(image, active)
 }
 
@@ -43,5 +48,5 @@ async function predictBase64(image, active) {
   return result
 }
 
-module.exports = { call, predict, predictBase64, health: () => request('/api/health'),
+module.exports = { call, mediaError, predict, predictBase64, health: () => request('/api/health'),
   stats: days => request('/api/stats?days=' + days) }

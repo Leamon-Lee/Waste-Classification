@@ -50,7 +50,9 @@ Page({
       const el = res[0]
       if (!el || !el.node) return
       const canvas = el.node
-      const ratio = wx.getWindowInfo().pixelRatio
+      // DevTools can return no window information in guest mode.
+      const info = wx.getWindowInfo && wx.getWindowInfo()
+      const ratio = (info && info.pixelRatio) || 1
       canvas.width = canvas.height = el.width * ratio
       const ctx = canvas.getContext('2d')
       const r = canvas.width / 2

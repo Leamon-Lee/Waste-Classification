@@ -5,6 +5,7 @@ let score = 88
 let requests = 0
 const category = '厨余垃圾'
 global.wx = {
+  getAppBaseInfo: () => ({language:'zh_CN'}),
   getStorageSync: k => store[k], setStorageSync: (k,v) => { store[k] = v },
   setNavigationBarColor: noop, setBackgroundColor: noop, setTabBarStyle: noop, setTabBarItem: noop,
   createCameraContext: () => ({ takePhoto: o => o.success({tempImagePath:'camera.jpg'}) }),
@@ -54,6 +55,28 @@ async function test() {
   require('../pages/index/index')
   page.onShow()
   assert.equal(requests,0)
+  assert.equal(page.data.en,true)
+  assert.equal(page.data.t.tabs[0],'Scan')
+  const keys = ['access','offline','pending','failed','large','readError','saveFail','loginRequired','captureFailed']
+  const messages = keys.map(k => page.data.t[k])
+  assert(messages.every(m => typeof m === 'string' && /^[a-zA-Z][ -~]+$/.test(m)))
+  page.language()
+  assert.equal(store['greeneye-lang'],'zh')
+  page.sync()
+  assert.equal(page.data.t.tabs[0],'识别')
+  assert.deepEqual(keys.map(k => page.data.t[k]), messages)
+  page.denied()
+  check('index','Allow camera access')
+  page.reset()
+  wx.chooseMedia = o => o.fail({errMsg:'chooseMedia:fail Error: Login is required,access_token missing'})
+  await page.choose({currentTarget:{dataset:{source:'album'}}})
+  assert.equal(page.data.error,'loginRequired')
+  check('index','Sign in to WeChat DevTools')
+  page.reset()
+  page.language()
+  assert.equal(store['greeneye-lang'],'en')
+  assert.equal(page.data.t.tabs[0],'Scan')
+  assert.equal(requests,0)
   await page.run('photo')
   assert.equal(page.data.result.choices.length,1)
   check('index','Drain excess')
@@ -66,6 +89,27 @@ async function test() {
   assert.equal(page.data.history.length,50)
   page.start()
   page.initialized()
+  const { createCameraContext, getFileSystemManager, request } = wx
+  const loginError = {errMsg:'takePhoto:fail Error: Login is required,access_token missing'}
+  wx.createCameraContext = () => ({ takePhoto: o => o.fail(loginError) })
+  page.toggle({detail:{value:true}})
+  await page.run()
+  assert.equal(page.data.error,'loginRequired')
+  assert.equal(page.data.auto,false)
+  check('index','Sign in to WeChat DevTools')
+  wx.createCameraContext = () => ({ takePhoto: o => o.fail({errMsg:'takePhoto:fail'}) })
+  await page.run()
+  assert.equal(page.data.error,'captureFailed')
+  wx.createCameraContext = createCameraContext
+  wx.getFileSystemManager = () => ({ getFileInfo: o => o.fail(loginError) })
+  await page.run()
+  assert.equal(page.data.error,'loginRequired')
+  wx.getFileSystemManager = getFileSystemManager
+  wx.request = o => o.fail({errMsg:'request:fail timeout'})
+  await page.run()
+  assert.equal(page.data.error,'offline')
+  wx.request = request
+  assert.equal(requests,53)
   const first = page.run()
   await page.run()
   await first
@@ -89,6 +133,8 @@ async function test() {
   assert.equal(page.data.history.length,50)
   check('mine','Eight-treasure')
   page.language()
+  page.onShow()
+  assert.equal(page.data.t.tabs[3],'我的')
   page.language()
   page.theme()
   app.guideCategory = 'Recyclables'
@@ -101,15 +147,23 @@ async function test() {
   page.expand({currentTarget:{dataset:{index:0}}})
   check('guide','Drain excess')
   require('../pages/stats/stats')
-  page.draw = noop
+  const canvas = { getContext: () => ({beginPath:noop, arc:noop, stroke:noop}) }
+  const query = { select: () => query, fields: () => query,
+    exec: callback => callback([{node:canvas,width:100}]) }
+  page.createSelectorQuery = () => query
+  wx.getWindowInfo = () => undefined
   page.sync()
   for (const days of page.data.ranges) {
     page.setData({days})
     await page.load()
+    assert.equal(canvas.width,100)
     assert.equal(page.data.daily.length,days)
     assert.equal(page.data.daily[days-1].count,1)
     check('stats','Category mix')
   }
+  wx.getWindowInfo = () => ({pixelRatio:2})
+  page.draw()
+  assert.equal(canvas.width,200)
   console.log('Frontend tests OK')
 }
 test().catch(e => { console.error(e); process.exitCode=1; clearInterval(page.poll) })
