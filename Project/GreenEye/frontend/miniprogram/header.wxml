@@ -1,5 +1,7 @@
 <view class="row header">
-  <view class="title grow">{{t.tabs[tab]}}</view>
+  <image class="logo" src="/icons/logo.png" mode="aspectFit" aria-hidden="true"/>
+  <view class="brand grow">GreenEye</view>
   <button class="plain" bindtap="language">{{t.lang}}</button>
   <button class="plain" bindtap="theme">{{dark ? '☀ '+t.light : '☾ '+t.dark}}</button>
 </view>
+<view wx:if="{{tab!==0}}" class="title">{{t.tabs[tab]}}</view>

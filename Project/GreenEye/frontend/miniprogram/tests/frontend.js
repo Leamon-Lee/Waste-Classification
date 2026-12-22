@@ -26,6 +26,8 @@ global.wx = {
       top_items:[{label:'八宝粥',count:1}],start_date:'2025-12-26',end_date:'2026-01-01'})
   }
 }
+const app = {}
+global.getApp = () => app
 let page
 global.Page = p => {
   page = p
@@ -51,6 +53,7 @@ async function test() {
   assert.equal(require('../utils/catalog').en.length,265)
   require('../pages/index/index')
   page.onShow()
+  assert.equal(requests,0)
   await page.run('photo')
   assert.equal(page.data.result.choices.length,1)
   check('index','Drain excess')
@@ -88,9 +91,11 @@ async function test() {
   page.language()
   page.language()
   page.theme()
+  app.guideCategory = 'Recyclables'
   require('../pages/guide/guide')
   page.onShow()
   assert(page.data.dark && page.data.en)
+  assert.equal(page.data.selected,'Recyclables')
   page.filter('PORRIDGE','Food waste')
   assert.equal(page.data.list.length,1)
   page.expand({currentTarget:{dataset:{index:0}}})

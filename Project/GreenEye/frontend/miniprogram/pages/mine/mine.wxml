@@ -1,5 +1,9 @@
 <view class="page {{dark?'dark':''}}">
   <include src="../../header.wxml"/>
+  <navigator class="row box profile" open-type="switchTab" url="/pages/index/index">
+    <image src="/icons/mascot.png" mode="aspectFit" class="profile-mascot" aria-hidden="true"/>
+    <view class="grow"><view class="strong">{{t.question}}</view><view class="muted">{{t.shoot}} ›</view></view>
+  </navigator>
   <view class="sub">{{t.history}} · {{history.length}}</view>
   <view class="muted">{{t.rule}}</view>
   <include src="../../history.wxml"/>
