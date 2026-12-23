@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="831" viewBox="0 0 3000 1780">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#344A72"/>
+  </marker>
+</defs>
+<rect width="3000" height="1780" fill="#FFFFFF"/>
+<text x="80" y="96" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="56" font-weight="800" fill="#1F3864">GreenEye 一层数据流图</text>
+<text x="2920" y="96" text-anchor="end" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="500" fill="#6B7C93">Level 1</text>
+<rect x="70" y="480" width="380" height="220" rx="10" fill="#70AD47"/>
+<text x="260.0" y="578.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">普通用户</text>
+<text x="260.0" y="638.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="400" fill="#F2FAEE">Web 端 / 微信小程序</text>
+<rect x="2610" y="430" width="350" height="200" rx="10" fill="#70AD47"/>
+<text x="2785.0" y="518.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">AI 识别模型</text>
+<text x="2785.0" y="578.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="400" fill="#F2FAEE">ConvNeXt-Base</text>
+<rect x="2610" y="1000" width="350" height="180" rx="10" fill="#70AD47"/>
+<text x="2785.0" y="1078.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">管理员</text>
+<text x="2785.0" y="1138.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="400" fill="#F2FAEE">统计导出（可选）</text>
+<rect x="1420" y="1330" width="520" height="140" rx="6" fill="#EAF2FF" stroke="#4472C4" stroke-width="4"/>
+<text x="1448" y="1384" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="800" fill="#4472C4">D</text>
+<text x="1698.0" y="1386" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#1F3864">识别记录</text>
+<text x="1680.0" y="1438" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">recognition_log（SQLite）</text>
+<rect x="1980" y="1330" width="640" height="140" rx="6" fill="#EAF2FF" stroke="#4472C4" stroke-width="4"/>
+<text x="2008" y="1384" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="800" fill="#4472C4">D</text>
+<text x="2318.0" y="1386" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#1F3864">指南与翻译</text>
+<text x="2300.0" y="1438" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">guides.json / translations.json</text>
+<rect x="650" y="380" width="500" height="320" rx="46" fill="#4472C4"/>
+<circle cx="708" cy="428" r="28" fill="#FFFFFF" opacity="0.95"/>
+<text x="708" y="441" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="800" fill="#4472C4">P1</text>
+<text x="900.0" y="480" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">图像识别</text>
+<text x="900.0" y="530" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">校验与解码图片</text>
+<text x="900.0" y="570" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">调用模型推理 · Top-5</text>
+<text x="900.0" y="610" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">匹配指南 · 返回结果</text>
+<rect x="650" y="820" width="500" height="280" rx="46" fill="#4472C4"/>
+<circle cx="708" cy="868" r="28" fill="#FFFFFF" opacity="0.95"/>
+<text x="708" y="881" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="800" fill="#4472C4">P2</text>
+<text x="900.0" y="920" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">指南查询</text>
+<text x="900.0" y="970" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">关键词搜索</text>
+<text x="900.0" y="1010" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">类别筛选</text>
+<text x="900.0" y="1050" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">名称与类别本地化</text>
+<rect x="1250" y="820" width="500" height="280" rx="46" fill="#4472C4"/>
+<circle cx="1308" cy="868" r="28" fill="#FFFFFF" opacity="0.95"/>
+<text x="1308" y="881" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="800" fill="#4472C4">P3</text>
+<text x="1500.0" y="920" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">统计汇总</text>
+<text x="1500.0" y="970" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">按 1–365 天汇总</text>
+<text x="1500.0" y="1010" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">分类占比 · 每日趋势</text>
+<text x="1500.0" y="1050" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#E8F0FF">热门物品 · 导出</text>
+<polyline points="450,540 650,540" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="475.05" y="490" width="149.9" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="550" y="518" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">图片、语言</text>
+<polyline points="650,640 450,640" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="488.44" y="644" width="123.12" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="550" y="672" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">识别结果</text>
+<polyline points="240,480 240,380 650,380" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="375.05" y="332" width="149.9" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="450" y="360" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">页面、上传</text>
+<polyline points="910,700 910,760 330,760 330,700" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="518.27" y="758" width="203.46" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="620" y="786" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">指南、处理建议</text>
+<polyline points="1150,500 2610,500" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1805.05" y="450" width="149.9" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="1880" y="478" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">待识别图像</text>
+<polyline points="2610,570 1150,570" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1764.88" y="574" width="230.24" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="1880" y="602" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">候选标签、置信度</text>
+<polyline points="1150,610 1200,610 1200,750 1850,750 1850,1330" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1358.0149999999999" y="703" width="323.97" height="35.65" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="1520" y="728" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="500" fill="#263A5A">写入记录（置信度 ≥5%）</text>
+<polyline points="2200,1330 2200,370 1150,370" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1644.62" y="323" width="110.76" height="35.65" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="1700" y="348" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="500" fill="#263A5A">读取指南</text>
+<polyline points="450,890 650,890" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="461.65999999999997" y="840" width="176.68" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="550" y="868" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">搜索词、类别</text>
+<polyline points="650,1060 450,1060" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="488.44" y="1064" width="123.12" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="550" y="1092" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">指南列表</text>
+<polyline points="900,1100 900,1290 1980,1290 1980,1330" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1309.085" y="1243" width="181.83" height="35.65" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="1400" y="1268" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="500" fill="#263A5A">读取指南与翻译</text>
+<polyline points="1250,1010 450,1010" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="738.44" y="1014" width="123.12" height="40.300000000000004" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="800" y="1042" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#263A5A">统计汇总</text>
+<polyline points="1600,1330 1600,1100" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1544.62" y="1225" width="110.76" height="35.65" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="1600" y="1250" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="500" fill="#263A5A">识别记录</text>
+<polyline points="2610,1060 1500,1060 1500,1100" fill="none" stroke="#344A72" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1926.17" y="1013" width="347.66" height="35.65" rx="8" fill="#FFFFFF" opacity="0.95"/>
+<text x="2100" y="1038" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="500" fill="#263A5A">导出明细（≤10000 条）</text>
+<rect x="120" y="1490" width="34" height="26" rx="4" fill="#70AD47"/>
+<text x="170" y="1514" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#44546A">外部实体</text>
+<rect x="380" y="1490" width="34" height="26" rx="12" fill="#4472C4"/>
+<text x="430" y="1514" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#44546A">加工</text>
+<rect x="600" y="1490" width="60" height="26" rx="4" fill="#EAF2FF" stroke="#4472C4" stroke-width="3"/>
+<text x="680" y="1514" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#44546A">数据存储</text>
+<line x1="940" y1="1503" x2="1030" y2="1503" stroke="#344A72" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1050" y="1514" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#44546A">数据流</text>
+<text x="2880" y="1700" text-anchor="end" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="400" fill="#6A7B90">说明：写入阈值为置信度 ≥5%；本机历史在客户端保存（置信度 ≥50%，最多 50 条），不参与服务端统计。</text>
+</svg>

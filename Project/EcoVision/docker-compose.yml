@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request as u; assert json.load(u.urlopen('http://127.0.0.1:8765/api/health'))['classifier_loaded']"]
+      start_period: 2m
+      interval: 15s
+      timeout: 5s
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      ECOVISION_DB: /data/ecovision_stats.db
+    volumes:
+      - data:/data
+      - ~/.cache/modelscope:/root/.cache/modelscope
+volumes:
+  data:
+

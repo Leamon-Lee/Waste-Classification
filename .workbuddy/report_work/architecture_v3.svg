@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2100" viewBox="0 0 3000 2100">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+          orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#4472C4"/>
+  </marker>
+</defs>
+<rect width="3000" height="2100" fill="#FFFFFF"/>
+<text x="92" y="96" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="62" font-weight="800" fill="#1F3864">GreenEye 系统总体架构</text>
+<text x="2908" y="96" text-anchor="end" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="40" font-weight="600" fill="#6B7C93">v3.0</text>
+<rect x="48" y="140" width="2904" height="310" rx="18" fill="#F2F6FC" stroke="#C8D8EF" stroke-width="3"/>
+<rect x="76" y="140" width="220" height="310" rx="12" fill="#1F3864"/>
+<text x="186.0" y="311.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">表现层</text>
+<rect x="350" y="178" width="1220" height="232" fill="#5B8BD0" rx="10"/>
+<text x="960.0" y="270.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">Web 端</text>
+<text x="960.0" y="321.84000000000003" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="35" font-weight="400" fill="#EDF4FF">识别页 / 统计页</text>
+<text x="960.0" y="366.84000000000003" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="35" font-weight="400" fill="#EDF4FF">响应式布局 · 中英文 · 深/浅主题</text>
+<rect x="1660" y="178" width="1270" height="232" fill="#5B8BD0" rx="10"/>
+<text x="2295.0" y="270.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF">微信小程序</text>
+<text x="2295.0" y="321.84000000000003" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="35" font-weight="400" fill="#EDF4FF">识别 / 指南 / 统计 / 我的 四页 tabBar</text>
+<text x="2295.0" y="366.84000000000003" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="35" font-weight="400" fill="#EDF4FF">原生相机 · 相册 · Canvas · 主题/语言</text>
+<rect x="48" y="490" width="2904" height="230" rx="18" fill="#F2F6FC" stroke="#C8D8EF" stroke-width="3"/>
+<rect x="76" y="490" width="220" height="230" rx="12" fill="#1F3864"/>
+<text x="186.0" y="621.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">接口层</text>
+<rect x="350" y="520" width="2580" height="170" fill="#4472C4" rx="10"/>
+<text x="1640.0" y="588.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF">FastAPI 路由层</text>
+<text x="1640.0" y="625.4" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="33" font-weight="400" fill="#EDF4FF">REST API：/api/v1（兼容 /api） · JSON 与 multipart 上传 · lang/days 参数</text>
+<text x="1640.0" y="668.4" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="33" font-weight="400" fill="#EDF4FF">统一异常处理 · 静态资源托管 · OpenAPI 文档</text>
+<rect x="48" y="760" width="2904" height="310" rx="18" fill="#F2F6FC" stroke="#C8D8EF" stroke-width="3"/>
+<rect x="76" y="760" width="220" height="310" rx="12" fill="#1F3864"/>
+<text x="186.0" y="931.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">应用层</text>
+<rect x="350" y="806" width="820" height="226" fill="#4472C4" rx="10"/>
+<text x="760.0" y="896.4" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">识别应用 RecognizeImage</text>
+<text x="760.0" y="946.12" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="34" font-weight="400" fill="#EDF4FF">图片校验 · 模型推理</text>
+<text x="760.0" y="990.12" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="34" font-weight="400" fill="#EDF4FF">指南匹配 · 条件写日志</text>
+<rect x="1210" y="806" width="820" height="226" fill="#4472C4" rx="10"/>
+<text x="1620.0" y="896.4" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">知识服务 Knowledge</text>
+<text x="1620.0" y="946.12" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="34" font-weight="400" fill="#EDF4FF">指南查询与搜索</text>
+<text x="1620.0" y="990.12" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="34" font-weight="400" fill="#EDF4FF">名称 / 类别本地化</text>
+<rect x="2070" y="806" width="860" height="226" fill="#4472C4" rx="10"/>
+<text x="2500.0" y="896.4" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">统计服务 Statistics</text>
+<text x="2500.0" y="946.12" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="34" font-weight="400" fill="#EDF4FF">时间范围汇总</text>
+<text x="2500.0" y="990.12" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="34" font-weight="400" fill="#EDF4FF">分类 / 趋势 / 排行 / 导出</text>
+<rect x="48" y="1110" width="2904" height="440" rx="18" fill="#F2F6FC" stroke="#C8D8EF" stroke-width="3"/>
+<rect x="76" y="1110" width="220" height="440" rx="12" fill="#1F3864"/>
+<text x="186.0" y="1318.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">领域与</text>
+<text x="186.0" y="1374.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">基础设施层</text>
+<rect x="350" y="1140" width="2580" height="130" fill="#6A8FD0" rx="10"/>
+<text x="1640.0" y="1217.92" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">领域模型：Confidence · Prediction · RecognitionRecord · WasteGuide · DateRange</text>
+<rect x="350" y="1320" width="492" height="190" fill="#5279C3" rx="10"/>
+<text x="596.0" y="1396.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">模型推理</text>
+<text x="596.0" y="1437.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="400" fill="#EDF4FF">ConvNeXtClassifier</text>
+<rect x="875" y="1320" width="492" height="190" fill="#5279C3" rx="10"/>
+<text x="1121.0" y="1396.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">识别记录仓库</text>
+<text x="1121.0" y="1437.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="400" fill="#EDF4FF">SqlRecognitionRepository</text>
+<rect x="1400" y="1320" width="492" height="190" fill="#5279C3" rx="10"/>
+<text x="1646.0" y="1396.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">指南仓库</text>
+<text x="1646.0" y="1437.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="400" fill="#EDF4FF">JsonGuideRepository</text>
+<rect x="1925" y="1320" width="492" height="190" fill="#5279C3" rx="10"/>
+<text x="2171.0" y="1396.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">统计读取器</text>
+<text x="2171.0" y="1437.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="400" fill="#EDF4FF">SqlStatisticsReader</text>
+<rect x="2450" y="1320" width="492" height="190" fill="#5279C3" rx="10"/>
+<text x="2696.0" y="1396.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">数据库与迁移</text>
+<text x="2696.0" y="1437.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="400" fill="#EDF4FF">SQLAlchemy / Alembic</text>
+<rect x="48" y="1590" width="2904" height="340" rx="18" fill="#F2F6FC" stroke="#C8D8EF" stroke-width="3"/>
+<rect x="76" y="1590" width="220" height="340" rx="12" fill="#1F3864"/>
+<text x="186.0" y="1776.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">数据与模型</text>
+<rect x="350" y="1622" width="615" height="190" fill="#2E75B6" rx="10"/>
+<text x="657.5" y="1698.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">ConvNeXt-Base 模型</text>
+<text x="657.5" y="1739.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">ModelScope · 265 类</text>
+<text x="657.5" y="1779.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">MPS / CUDA / CPU</text>
+<rect x="1005" y="1622" width="615" height="190" fill="#2E75B6" rx="10"/>
+<text x="1312.5" y="1698.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">双语指南数据</text>
+<text x="1312.5" y="1739.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">guides.json</text>
+<text x="1312.5" y="1779.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">translations.json</text>
+<rect x="1660" y="1622" width="615" height="190" fill="#2E75B6" rx="10"/>
+<text x="1967.5" y="1698.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">SQLite 统计库</text>
+<text x="1967.5" y="1739.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">greeneye_stats.db</text>
+<text x="1967.5" y="1779.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">recognition_log · WAL</text>
+<rect x="2315" y="1622" width="615" height="190" fill="#2E75B6" rx="10"/>
+<text x="2622.5" y="1698.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">本机历史</text>
+<text x="2622.5" y="1739.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">localStorage / 微信存储</text>
+<text x="2622.5" y="1779.8" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#EDF4FF">≥50% · 最近 50 条</text>
+<line x1="1500" y1="454" x2="1500" y2="486" stroke="#4472C4" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="1528" y="480.0" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="400" fill="#344563">REST / JSON</text>
+<line x1="1500" y1="724" x2="1500" y2="756" stroke="#4472C4" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="1528" y="750.0" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="400" fill="#344563">调用应用服务</text>
+<line x1="1500" y1="1074" x2="1500" y2="1106" stroke="#4472C4" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="1528" y="1100.0" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="400" fill="#344563">依赖接口（Protocol）</text>
+<line x1="1500" y1="1554" x2="1500" y2="1586" stroke="#4472C4" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="1528" y="1580.0" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="28" font-weight="400" fill="#344563">适配与持久化</text>
+<text x="92" y="2035" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="32" font-weight="400" fill="#44546A">部署：Uvicorn 单 worker（模型常驻、推理加锁） · Docker Compose · 可选 Nginx HTTPS 反向代理 · GREENEYE_DB 可配置</text>
+<text x="92" y="2085" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="400" fill="#6A7B90">组合根：bootstrap.py 统一装配 Settings、Container、数据库会话、模型、仓库与事务边界</text>
+</svg>

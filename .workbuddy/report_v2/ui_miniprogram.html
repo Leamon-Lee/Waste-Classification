@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 3600px; height: 1740px; background: #f7faf9; font-family: "Microsoft YaHei", "Microsoft YaHei UI", sans-serif; color: #102c25; }
+  .stage { width: 3600px; height: 1740px; padding: 46px 70px 36px; background: #f7faf9; }
+  .topline { display: flex; align-items: baseline; gap: 28px; margin: 0 0 16px 4px; }
+  .topline h1 { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: 1px; color: #123f33; }
+  .topline span { font-size: 27px; color: #5b726b; }
+  .labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; margin: 0 0 12px; }
+  .labels div { font-size: 31px; font-weight: 700; color: #2b5e50; padding-left: 12px; }
+  .labels small { font-size: 24px; font-weight: 400; color: #6a817a; margin-left: 12px; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+  .phone { height: 1446px; padding: 13px; border-radius: 66px; background: #102f28;  }
+  .screen { width: 100%; height: 100%; border-radius: 53px; overflow: hidden; background: #f1f6f4; display: flex; flex-direction: column; }
+  .header { height: 88px; padding: 20px 28px 0; display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .logo { width: 52px; height: 52px; border-radius: 15px; }
+  .brand { font-size: 39px; font-weight: 800; letter-spacing: -1px; flex: 1; color: #102c25; }
+  .hbtn { border: 0; background: #e6f0ec; color: #365b50; font-family: inherit; border-radius: 14px; padding: 9px 17px; font-size: 24px; font-weight: 700; }
+  .title { margin: 12px 28px 0; font-size: 43px; font-weight: 800; flex-shrink: 0; }
+  .body { flex: 1; padding: 14px 26px 8px; overflow: hidden; }
+  .summary { display: flex; align-items: center; gap: 10px; height: 46px; color: #557069; font-size: 25px; font-weight: 500; white-space: nowrap; }
+  .summary .grow { flex: 1; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #d58321; margin-right: 5px; }
+  .dot.on { background: #059669; }
+  .finder { position: relative; height: 408px; margin-top: 10px; border-radius: 20px; overflow: hidden; background: #0d584d; color: white; }
+  .finder .photo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 132px; opacity: .95; }
+  .finder .caption { position: absolute; left: 20px; right: 20px; bottom: 18px; padding: 12px 18px; border-radius: 11px; background: rgba(0, 0, 0, .58); font-size: 27px; font-weight: 600; display: flex; justify-content: space-between; }
+  .corner { position: absolute; width: 38px; height: 38px; border: 4px solid #94f5be; }
+  .tl { left: 28px; top: 28px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+  .tr { top: 28px; right: 28px; border-left: 0; border-bottom: 0; border-radius: 0 6px 0 0; }
+  .bl { bottom: 86px; left: 28px; border-top: 0; border-right: 0; border-radius: 0 0 0 6px; }
+  .br { bottom: 86px; right: 28px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+  .controls { display: flex; gap: 13px; margin-top: 16px; }
+  .btn { flex: 1; display: flex; align-items: center; justify-content: center; height: 76px; border-radius: 13px; background: #ddede6; color: #047857; font-size: 27px; font-weight: 700; }
+  .btn.primary { flex: 1.35; background: #078966; color: white;  }
+  .auto { display: flex; align-items: center; gap: 12px; height: 50px; margin-top: 8px; font-size: 25px; color: #557069; font-weight: 500; }
+  .switch { width: 72px; height: 38px; border-radius: 20px; background: #c7d8d2; position: relative; display: inline-block; flex-shrink: 0; }
+  .switch i { position: absolute; top: 4px; left: 4px; width: 30px; height: 30px; border-radius: 50%; background: white; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+  .card { background: white; border-radius: 17px; padding: 20px 22px; margin-top: 14px; }
+  .rh { display: flex; justify-content: space-between; align-items: center; color: #078362; font-size: 24px; font-weight: 700; }
+  .link { color: #7b918a; font-weight: 500; font-size: 22px; }
+  .rtitle { display: flex; align-items: baseline; gap: 13px; margin-top: 10px; font-size: 39px; font-weight: 800; }
+  .tag { font-size: 26px; font-weight: 600; color: #187a5d; background: #e3f2eb; border-radius: 10px; padding: 5px 12px; }
+  .meter { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: #47645b; font-size: 23px; }
+  .meter b { color: #1d493d; font-size: 26px; }
+  .ms { color: #8b9e98; }
+  .track { flex: 1; height: 12px; border-radius: 8px; background: #e3eee9; overflow: hidden; }
+  .fill { height: 100%; border-radius: 8px; background: #059669; }
+  .fill.warn { background: #e89b28; }
+  .track.small { width: 150px; flex: 0 0 150px; height: 9px; }
+  .sub2 { margin-top: 15px; margin-bottom: 4px; font-size: 23px; color: #6c817a; font-weight: 600; }
+  .choice { display: flex; align-items: center; gap: 12px; font-size: 24px; height: 34px; }
+  .choice .track { flex: 1; }
+  .tipshead { margin-top: 14px; font-size: 24px; color: #047857; font-weight: 700; }
+  .tip { background: #f1f6f4; border-radius: 10px; margin-top: 8px; padding: 11px 13px; font-size: 23px; line-height: 1.45; color: #29443b; }
+  .searchbox { height: 72px; border-radius: 14px; background: white; color: #8ba19a; font-size: 28px; padding: 17px 22px; margin-top: 8px; }
+  .filters { display: flex; gap: 8px; margin: 15px 0 10px; }
+  .chip { flex: 1; text-align: center; border-radius: 10px; padding: 12px 4px; background: #e4f1eb; color: #087b5e; font-size: 22px; font-weight: 700; white-space: nowrap; }
+  .chip.active { background: #078966; color: white; }
+  .entry { display: flex; align-items: center; gap: 13px; height: 74px; padding: 0 18px; border-radius: 13px; background: white; margin-top: 10px; font-size: 30px; }
+  .entry .icon { font-size: 37px; width: 46px; text-align: center; }
+  .entry .grow { flex: 1; font-weight: 600; }
+  .entry .cat { font-size: 23px; color: #7a918a; margin-right: 8px; }
+  .plus { font-size: 35px; color: #078362; }
+  .detail { background: white; border-radius: 13px; padding: 18px; margin-top: 10px; }
+  .detail .strong { font-size: 25px; font-weight: 700; color: #1a473b; margin-bottom: 8px; }
+  .detail .tip { margin-top: 8px; }
+  .scope { display: flex; align-items: center; justify-content: space-between; font-size: 24px; color: #6a817a; margin: 6px 0 10px; }
+  .refresh { color: #087b5e; font-weight: 700; }
+  .ranges { display: flex; gap: 8px; margin: 0 0 10px; }
+  .ranges .chip { flex: 1; font-size: 22px; padding: 11px 4px; }
+  .dates { font-size: 22px; color: #7b918a; margin-bottom: 8px; }
+  .numbers { display: flex; text-align: center; border-radius: 17px; padding: 20px 10px 15px; background: #0a563f; color: #cdf9e9; margin-bottom: 12px; }
+  .numbers div { flex: 1; font-size: 23px; }
+  .numbers b { display: block; font-size: 43px; color: white; line-height: 1.15; margin-bottom: 2px; }
+  .statcard { background: white; border-radius: 17px; padding: 18px 20px; margin-top: 12px; }
+  .statcard h3 { margin: 0 0 12px; font-size: 27px; color: #234c40; }
+  .dist { display: flex; align-items: center; gap: 20px; }
+  .ring { width: 220px; height: 220px; border-radius: 50%; background: conic-gradient(#3b82f6 0 52%, #10b981 52% 78%, #ef4444 78% 89%, #6b7280 89% 100%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ring::after { content: ""; width: 128px; height: 128px; border-radius: 50%; background: white; }
+  .legend { flex: 1; display: flex; flex-direction: column; gap: 11px; font-size: 23px; color: #49655c; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; }
+  .legend b { color: #234c40; font-size: 24px; }
+  .bars { height: 126px; display: flex; align-items: flex-end; gap: 13px; padding: 6px 8px 0; border-left: 2px solid #dbe8e2; border-bottom: 2px solid #dbe8e2; }
+  .barcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; color: #6d847c; font-size: 17px; gap: 3px; }
+  .bar { width: 34px; border-radius: 7px 7px 0 0; background: #2aa182; }
+  .topitem { display: flex; align-items: center; gap: 12px; height: 46px; font-size: 25px; color: #29443b; }
+  .rank { width: 30px; color: #9ba9a4; font-weight: 700; }
+  .topitem .grow { flex: 1; }
+  .topitem .cnt { color: #6a817a; font-size: 23px; }
+  .profile { display: flex; align-items: center; gap: 20px; background: white; border-radius: 18px; padding: 20px; margin-top: 8px; }
+  .profile img { width: 126px; height: 126px; object-fit: contain; }
+  .profile .strong { font-size: 32px; font-weight: 700; }
+  .profile .muted { font-size: 25px; color: #7a918a; margin-top: 4px; }
+  .sub3 { font-size: 27px; font-weight: 700; margin: 24px 0 6px; color: #2c594c; }
+  .rule { font-size: 23px; color: #789088; line-height: 1.4; margin-bottom: 10px; }
+  .hist { display: flex; align-items: center; gap: 13px; height: 83px; padding: 0 17px; border-radius: 13px; background: white; margin-top: 10px; }
+  .hist .ic { width: 55px; height: 55px; border-radius: 12px; background: #e7f3ed; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .hist .grow { flex: 1; }
+  .hist .name { font-size: 28px; font-weight: 600; }
+  .hist .time { font-size: 20px; color: #8ba19a; margin-top: 3px; }
+  .hist .right { text-align: right; font-size: 26px; font-weight: 700; color: #234c40; }
+  .hist .right small { display: block; font-size: 19px; color: #849a93; font-weight: 400; margin-top: 3px; }
+  .tabbar { height: 98px; background: white; border-top: 2px solid #e0eae5; display: flex; flex-shrink: 0; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #70827b; font-size: 23px; }
+  .tab img { width: 43px; height: 43px; object-fit: contain; }
+  .tab.active { color: #047857; font-weight: 700; }
+  .note { font-size: 25px; color: #71867f; margin: 12px 0 0 4px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="topline">
+    <h1>GreenEye 微信小程序界面原型</h1>
+    <span>四页 tabBar · 识别 / 指南 / 统计 / 我的 · 浅色主题（同时支持深色主题与中英文切换）</span>
+  </div>
+  <div class="labels">
+    <div>01 识别<small>Scan</small></div>
+    <div>02 指南<small>Guide</small></div>
+    <div>03 统计<small>Stats</small></div>
+    <div>04 我的<small>Me</small></div>
+  </div>
+  <div class="phones">
+
+    <!-- 01 识别 -->
+    <div class="phone"><div class="screen">
+      <div class="header"><img class="logo" src="icons/logo.png"><div class="brand">GreenEye</div><button class="hbtn">EN</button><button class="hbtn">☾ 深色</button></div>
+      <div class="body">
+        <div class="summary"><span class="dot on"></span>模型就绪<span class="grow"></span>今天 12 · 近365天 321 ›</div>
+        <div class="finder">
+          <div class="photo">🧴</div>
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="caption"><span>饮料瓶</span><span>95.3%</span></div>
+        </div>
+        <div class="controls"><div class="btn">选照片</div><div class="btn primary">拍照识别</div><div class="btn">拍一张</div></div>
+        <div class="auto"><span class="switch"><i></i></span>每 3 秒自动识别</div>
+        <div class="card">
+          <div class="rh">识别结果<span class="link">再识别 ↻</span></div>
+          <div class="rtitle">饮料瓶<span class="tag">♻️ 可回收物</span></div>
+          <div class="meter"><div class="track"><div class="fill" style="width:95%"></div></div><b>95.3%</b><span class="ms">· 82 ms</span></div>
+          <div class="sub2">其他可能</div>
+          <div class="choice">玻璃瓶<div class="track small"><div class="fill" style="width:3.2%"></div></div>3.2%</div>
+          <div class="tipshead">投放建议 · 饮料瓶</div>
+          <div class="tip">1　清洁干净后投入蓝色可回收物桶</div>
+          <div class="tip">2　塑料瓶压扁后再投放，减少体积</div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab active"><img src="icons/scan-line-on.png"><span>识别</span></div>
+        <div class="tab"><img src="icons/book-open.png"><span>指南</span></div>
+        <div class="tab"><img src="icons/chart-column.png"><span>统计</span></div>
+        <div class="tab"><img src="icons/user-round.png"><span>我的</span></div>
+      </div>
+    </div></div>
+
+    <!-- 02 指南 -->
+    <div class="phone"><div class="screen">
+      <div class="header"><img class="logo" src="icons/logo.png"><div class="brand">GreenEye</div><button class="hbtn">EN</button><button class="hbtn">☾ 深色</button></div>
+      <div class="title">指南</div>
+      <div class="body">
+        <div class="searchbox">搜索物品名称</div>
+        <div class="filters"><div class="chip active">全部</div><div class="chip">可回收物</div><div class="chip">有害垃圾</div><div class="chip">厨余垃圾</div><div class="chip">其他垃圾</div></div>
+        <div class="entry"><span class="icon">♻️</span><span class="grow">饮料瓶</span><span class="cat">可回收物</span><span class="plus">＋</span></div>
+        <div class="detail">
+          <div class="strong">投放建议</div>
+          <div class="tip">1　清洁干净后投入蓝色可回收物桶</div>
+          <div class="tip">2　塑料瓶压扁后再投放，减少体积</div>
+          <div class="tip">3　瓶盖可分离回收</div>
+        </div>
+        <div class="entry"><span class="icon">🍃</span><span class="grow">香蕉皮</span><span class="cat">厨余垃圾</span><span class="plus">＋</span></div>
+        <div class="entry"><span class="icon">☣️</span><span class="grow">电池</span><span class="cat">有害垃圾</span><span class="plus">＋</span></div>
+        <div class="entry"><span class="icon">🗑️</span><span class="grow">一次性餐盒</span><span class="cat">其他垃圾</span><span class="plus">＋</span></div>
+        <div class="entry"><span class="icon">♻️</span><span class="grow">洗发水瓶</span><span class="cat">可回收物</span><span class="plus">＋</span></div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><img src="icons/scan-line.png"><span>识别</span></div>
+        <div class="tab active"><img src="icons/book-open-on.png"><span>指南</span></div>
+        <div class="tab"><img src="icons/chart-column.png"><span>统计</span></div>
+        <div class="tab"><img src="icons/user-round.png"><span>我的</span></div>
+      </div>
+    </div></div>
+
+    <!-- 03 统计 -->
+    <div class="phone"><div class="screen">
+      <div class="header"><img class="logo" src="icons/logo.png"><div class="brand">GreenEye</div><button class="hbtn">EN</button><button class="hbtn">☾ 深色</button></div>
+      <div class="title">统计</div>
+      <div class="body">
+        <div class="scope"><span>所有设备的统计数据</span><span class="refresh">刷新 ↻</span></div>
+        <div class="ranges"><div class="chip">今天</div><div class="chip active">7天</div><div class="chip">14天</div><div class="chip">30天</div><div class="chip">90天</div></div>
+        <div class="dates">2026-12-16 — 2026-12-22</div>
+        <div class="numbers"><div><b>128</b>识别次数</div><div><b>17</b>上榜物品</div><div><b>4</b>垃圾类别</div></div>
+        <div class="statcard">
+          <h3>分类占比</h3>
+          <div class="dist">
+            <svg width="220" height="220" viewBox="0 0 220 220" style="flex-shrink:0">
+  <g transform="rotate(-90 110 110)" fill="none" stroke-width="62">
+    <circle cx="110" cy="110" r="78" stroke="#3b82f6" stroke-dasharray="255 490" stroke-dashoffset="0"/>
+    <circle cx="110" cy="110" r="78" stroke="#10b981" stroke-dasharray="128 490" stroke-dashoffset="-255"/>
+    <circle cx="110" cy="110" r="78" stroke="#ef4444" stroke-dasharray="54 490" stroke-dashoffset="-383"/>
+    <circle cx="110" cy="110" r="78" stroke="#6b7280" stroke-dasharray="54 490" stroke-dashoffset="-437"/>
+  </g>
+  <circle cx="110" cy="110" r="47" fill="#ffffff"/>
+</svg>
+            <div class="legend">
+              <div><i style="background:#3b82f6"></i>♻️ 可回收物 <b>67</b> · 52%</div>
+              <div><i style="background:#10b981"></i>🍃 厨余垃圾 <b>33</b> · 26%</div>
+              <div><i style="background:#ef4444"></i>☣️ 有害垃圾 <b>14</b> · 11%</div>
+              <div><i style="background:#6b7280"></i>🗑️ 其他垃圾 <b>14</b> · 11%</div>
+            </div>
+          </div>
+        </div>
+        <div class="statcard">
+          <h3>每日识别</h3>
+          <div class="bars">
+            <div class="barcol"><div class="bar" style="height:32%"></div>12/16</div>
+            <div class="barcol"><div class="bar" style="height:49%"></div>12/17</div>
+            <div class="barcol"><div class="bar" style="height:38%"></div>12/18</div>
+            <div class="barcol"><div class="bar" style="height:76%"></div>12/19</div>
+            <div class="barcol"><div class="bar" style="height:56%"></div>12/20</div>
+            <div class="barcol"><div class="bar" style="height:86%"></div>12/21</div>
+            <div class="barcol"><div class="bar" style="height:70%"></div>12/22</div>
+          </div>
+        </div>
+        <div class="statcard">
+          <h3>热门物品</h3>
+          <div class="topitem"><span class="rank">1</span><span class="grow">♻️ 饮料瓶</span><span class="cnt">24 次</span></div>
+          <div class="topitem"><span class="rank">2</span><span class="grow">🍃 香蕉皮</span><span class="cnt">17 次</span></div>
+          <div class="topitem"><span class="rank">3</span><span class="grow">🗑️ 一次性餐盒</span><span class="cnt">12 次</span></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><img src="icons/scan-line.png"><span>识别</span></div>
+        <div class="tab"><img src="icons/book-open.png"><span>指南</span></div>
+        <div class="tab active"><img src="icons/chart-column-on.png"><span>统计</span></div>
+        <div class="tab"><img src="icons/user-round.png"><span>我的</span></div>
+      </div>
+    </div></div>
+
+    <!-- 04 我的 -->
+    <div class="phone"><div class="screen">
+      <div class="header"><img class="logo" src="icons/logo.png"><div class="brand">GreenEye</div><button class="hbtn">EN</button><button class="hbtn">☾ 深色</button></div>
+      <div class="title">我的</div>
+      <div class="body">
+        <div class="profile"><img src="icons/mascot.png"><div><div class="strong">这是什么垃圾？</div><div class="muted">拍照识别 ›</div></div></div>
+        <div class="sub3">本机识别历史 · 6</div>
+        <div class="rule">仅保留置信度达到 50% 的最近 50 条结果</div>
+        <div class="hist"><div class="ic">♻️</div><div class="grow"><div class="name">饮料瓶</div><div class="time">12:42:16</div></div><div class="right">95.3%<small>可回收物</small></div></div>
+        <div class="hist"><div class="ic">🍃</div><div class="grow"><div class="name">香蕉皮</div><div class="time">12:39:04</div></div><div class="right">91.8%<small>厨余垃圾</small></div></div>
+        <div class="hist"><div class="ic">🗑️</div><div class="grow"><div class="name">一次性餐盒</div><div class="time">12:31:27</div></div><div class="right">87.4%<small>其他垃圾</small></div></div>
+        <div class="hist"><div class="ic">☣️</div><div class="grow"><div class="name">电池</div><div class="time">12:28:53</div></div><div class="right">78.6%<small>有害垃圾</small></div></div>
+        <div class="hist"><div class="ic">♻️</div><div class="grow"><div class="name">洗发水瓶</div><div class="time">12:22:10</div></div><div class="right">84.2%<small>可回收物</small></div></div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><img src="icons/scan-line.png"><span>识别</span></div>
+        <div class="tab"><img src="icons/book-open.png"><span>指南</span></div>
+        <div class="tab"><img src="icons/chart-column.png"><span>统计</span></div>
+        <div class="tab active"><img src="icons/user-round-on.png"><span>我的</span></div>
+      </div>
+    </div></div>
+
+  </div>
+  <div class="note">注：图中数值为原型示例；小程序默认英文，可在页头切换中文与深色主题；本地历史与统计口径以当前代码为准。</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="530" viewBox="0 0 2300 1060">
+<rect width="2300" height="1060" fill="#FFFFFF"/>
+<text x="110" y="96" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="56" font-weight="800" fill="#1F3864">GreenEye 数据库 E-R 图</text>
+
+<text x="2190" y="96" text-anchor="end" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="500" fill="#7F8C8D">SQLite · recognition_log（核心实体）</text>
+
+<rect x="800" y="160" width="700" height="500" rx="14" fill="#FFFFFF" stroke="#4472C4" stroke-width="4"/>
+<path d="M 814 160 H 1486 Q 1500 160 1500 174 V 234 H 800 V 174 Q 800 160 814 160 Z" fill="#4472C4"/>
+<text x="1150.0" y="209.0" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">识别记录 recognition_log</text>
+<circle cx="836" cy="271" r="9" fill="#ED7D31"/>
+<text x="860" y="280" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="700" fill="#1F3864">id</text>
+<text x="1150" y="280" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">INTEGER  主键，自增</text>
+<line x1="820" y1="299" x2="1480" y2="299" stroke="#E3E9F2" stroke-width="2"/>
+<text x="860" y="328" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#1F3864">label</text>
+<text x="1150" y="328" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">TEXT  模型原始标签</text>
+<line x1="820" y1="347" x2="1480" y2="347" stroke="#E3E9F2" stroke-width="2"/>
+<text x="860" y="376" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#1F3864">display_name</text>
+<text x="1150" y="376" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">TEXT  中文物品名</text>
+<line x1="820" y1="395" x2="1480" y2="395" stroke="#E3E9F2" stroke-width="2"/>
+<text x="860" y="424" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#1F3864">category</text>
+<text x="1150" y="424" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">TEXT  垃圾类别（四大类）</text>
+<line x1="820" y1="443" x2="1480" y2="443" stroke="#E3E9F2" stroke-width="2"/>
+<text x="860" y="472" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#1F3864">confidence</text>
+<text x="1150" y="472" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">REAL  置信度 0.00–1.00</text>
+<line x1="820" y1="491" x2="1480" y2="491" stroke="#E3E9F2" stroke-width="2"/>
+<text x="860" y="520" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#1F3864">inference_ms</text>
+<text x="1150" y="520" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">REAL  推理耗时（毫秒）</text>
+<line x1="820" y1="539" x2="1480" y2="539" stroke="#E3E9F2" stroke-width="2"/>
+<text x="860" y="568" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#1F3864">created_at</text>
+<text x="1150" y="568" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">TEXT  创建时间（本地时间）</text>
+<rect x="90" y="230" width="520" height="330" rx="16" fill="#EAF3E1" stroke="#70AD47" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="118" y="286" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="700" fill="#4F7D2E">指南与翻译数据（JSON）</text>
+<text x="118" y="330" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">data/guides.json：265 条物品指南</text>
+<text x="118" y="368" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">  display_name / category / tips</text>
+<text x="118" y="406" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">  icon / color</text>
+<text x="118" y="444" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">data/translations.json：英文名称与提示</text>
+<text x="118" y="482" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">通过 label 与模型标签、指南条目关联，</text>
+<text x="118" y="520" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">不建立额外的关系表。</text>
+<rect x="1690" y="230" width="530" height="330" rx="16" fill="#EAF3E1" stroke="#70AD47" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="1718" y="286" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="700" fill="#4F7D2E">本机历史（客户端）</text>
+<text x="1718" y="330" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">Web：localStorage，最多 50 条</text>
+<text x="1718" y="368" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">小程序：wx.storage，最多 50 条</text>
+<text x="1718" y="406" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">仅保存置信度 ≥50% 的结果</text>
+<text x="1718" y="444" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">不保存原图，不参与服务端统计</text>
+<text x="1718" y="482" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">两端本地历史互不共享。</text>
+<rect x="90" y="640" width="520" height="330" rx="16" fill="#F3F6FB" stroke="#4472C4" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="118" y="696" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="700" fill="#2F5597">模型与标签（说明）</text>
+<text x="118" y="740" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">模型：ConvNeXt-Base（265 类垃圾）</text>
+<text x="118" y="778" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">图片 → 模型 → 候选标签（Top-5）</text>
+<text x="118" y="816" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">→ 置信度过滤（≥0.5%）→ 选首选标签</text>
+<text x="118" y="854" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">→ 查指南（guides.json）→ 返回结果</text>
+<text x="118" y="892" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">→ 置信度 ≥5% 时写入 recognition_log</text>
+<rect x="800" y="720" width="700" height="250" rx="16" fill="#E8EEF7" stroke="#4472C4" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="828" y="776" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="29" font-weight="700" fill="#2F5597">索引与约束</text>
+<text x="828" y="820" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">PRIMARY KEY (id)：自增主键</text>
+<text x="828" y="858" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">idx_log_created (created_at)：按时间范围统计</text>
+<text x="828" y="896" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">统计口径：总数 / 不同物品 / 平均置信度 /</text>
+<text x="828" y="934" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="23" font-weight="400" fill="#1F3864">分类分布 / 每日趋势 / Top20 物品</text>
+<line x1="610" y1="385" x2="800" y2="385" stroke="#8C9BAE" stroke-width="5" stroke-dasharray="12 8"/>
+<text x="625" y="365" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">按 label 查询</text>
+<line x1="1500" y1="385" x2="1690" y2="385" stroke="#8C9BAE" stroke-width="5" stroke-dasharray="12 8"/>
+<text x="1515" y="365" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">写入本地</text>
+<line x1="1150" y1="660" x2="1150" y2="720" stroke="#8C9BAE" stroke-width="5" stroke-dasharray="12 8"/>
+<text x="1170" y="700" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">依赖 created_at 索引</text>
+</svg>

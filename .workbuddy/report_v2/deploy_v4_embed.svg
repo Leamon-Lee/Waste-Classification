@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="750" viewBox="0 0 2600 1500">
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L10,5 L0,10 Z" fill="#8C9BAE"/>
+  </marker>
+</defs>
+<rect width="2600" height="1500" fill="#FFFFFF"/>
+<text x="120" y="96" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="56" font-weight="800" fill="#1F3864">GreenEye 部署图</text>
+
+<text x="2480" y="96" text-anchor="end" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="500" fill="#7F8C8D">Docker Compose · 单机部署</text>
+
+<rect x="120" y="260" width="360" height="170" rx="16" fill="#EAF3E1" stroke="#70AD47" stroke-width="4"/>
+<text x="300.0" y="308" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#4F7D2E">开发者电脑</text>
+<text x="300.0" y="356" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">微信开发者工具</text>
+<text x="300.0" y="394" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">导入 frontend/miniprogram</text>
+<rect x="120" y="620" width="360" height="170" rx="16" fill="#EAF3E1" stroke="#70AD47" stroke-width="4"/>
+<text x="300.0" y="668" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#4F7D2E">手机微信</text>
+<text x="300.0" y="716" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">真机预览 / 正式版</text>
+<text x="300.0" y="754" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">配置 HTTPS 域名</text>
+<rect x="600" y="260" width="380" height="170" rx="16" fill="#FFFFFF" stroke="#4472C4" stroke-width="4"/>
+<text x="790.0" y="308" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#1F3864">客户端</text>
+<text x="790.0" y="356" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">Web 端（浏览器）</text>
+<text x="790.0" y="394" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">index.html / stats.html</text>
+<rect x="600" y="620" width="380" height="170" rx="16" fill="#FFFFFF" stroke="#4472C4" stroke-width="4"/>
+<text x="790.0" y="668" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#1F3864">客户端</text>
+<text x="790.0" y="716" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">微信小程序</text>
+<text x="790.0" y="754" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">四页 tabBar</text>
+<rect x="1100" y="200" width="1340" height="1080" rx="22" fill="#F3F6FB" stroke="#4472C4" stroke-width="4"/>
+<text x="1140" y="264" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="40" font-weight="800" fill="#2F5597">服务器（Docker Host）</text>
+<text x="1140" y="312" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="26" font-weight="500" fill="#44546A">docker compose up -d --build  ·  uvicorn server:app host=0.0.0.0 port=8765</text>
+<rect x="1180" y="360" width="440" height="170" rx="16" fill="#FFFFFF" stroke="#ED7D31" stroke-width="4"/>
+<text x="1400.0" y="408" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#B45309">反向代理（可选）</text>
+<text x="1400.0" y="456" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">HTTPS / TLS 终止</text>
+<text x="1400.0" y="494" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">转发至 127.0.0.1:8765</text>
+<rect x="1700" y="360" width="680" height="660" rx="18" fill="#4472C4" />
+<text x="2040" y="412" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">FastAPI 应用容器</text>
+<text x="2040" y="456" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="25" font-weight="400" fill="#EAF1FF">server.py（uvicorn）</text>
+<text x="1740" y="520" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="25" font-weight="400" fill="#FFFFFF">GET /  ·  /stats  ·  /static/*</text>
+<text x="1740" y="566" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="25" font-weight="400" fill="#FFFFFF">POST /api/predict  ·  /api/predict/upload</text>
+<text x="1740" y="612" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="25" font-weight="400" fill="#FFFFFF">GET /api/guides  ·  /api/categories  ·  /api/labels</text>
+<text x="1740" y="658" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="25" font-weight="400" fill="#FFFFFF">GET /api/stats  ·  /api/stats/export</text>
+<text x="1740" y="704" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="25" font-weight="400" fill="#FFFFFF">GET /api/health</text>
+<text x="1740" y="750" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="25" font-weight="400" fill="#FFFFFF">Pydantic 校验 · 统一异常处理</text>
+<rect x="1740" y="820" width="600" height="160" rx="14" fill="#FFFFFF" opacity="0.95"/>
+<text x="2040" y="866" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="27" font-weight="700" fill="#2F5597">模型：ConvNeXt-Base（265 类）</text>
+<text x="2040" y="910" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">推理设备：MPS / CUDA / CPU</text>
+<text x="2040" y="950" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">启动时加载并预热模型</text>
+<rect x="1180" y="660" width="440" height="220" rx="16" fill="#FFFFFF" stroke="#2F5597" stroke-width="4"/>
+<text x="1400.0" y="708" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#2F5597">Docker 数据卷</text>
+<text x="1400.0" y="756" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">greeneye_stats.db</text>
+<text x="1400.0" y="794" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">（SQLite：recognition_log）</text>
+<text x="1400.0" y="832" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">Alembic 迁移 001_recognition</text>
+<rect x="1180" y="950" width="440" height="220" rx="16" fill="#FFFFFF" stroke="#2F5597" stroke-width="4"/>
+<text x="1400.0" y="998" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="30" font-weight="700" fill="#2F5597">数据目录（只读挂载）</text>
+<text x="1400.0" y="1046" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">data/guides.json</text>
+<text x="1400.0" y="1084" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">data/translations.json</text>
+<text x="1400.0" y="1122" text-anchor="middle" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="24" font-weight="400" fill="#44546A">data/model_labels.json</text>
+<line x1="480" y1="345" x2="600" y2="345" stroke="#8C9BAE" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#ar)"/>
+<text x="492" y="325" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">调试</text>
+<line x1="480" y1="705" x2="600" y2="705" stroke="#8C9BAE" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#ar)"/>
+<text x="492" y="685" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">真机</text>
+<line x1="980" y1="345" x2="1180" y2="445" stroke="#8C9BAE" stroke-width="5" marker-end="url(#ar)"/>
+<text x="1062" y="330" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">HTTPS</text>
+<line x1="980" y1="705" x2="1100" y2="705" stroke="#8C9BAE" stroke-width="5" marker-end="url(#ar)"/>
+<text x="1000" y="685" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">HTTPS</text>
+<line x1="1620" y1="445" x2="1700" y2="445" stroke="#8C9BAE" stroke-width="5" marker-end="url(#ar)"/>
+<text x="1630" y="425" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">8765</text>
+<line x1="1700" y1="780" x2="1620" y2="780" stroke="#8C9BAE" stroke-width="5" stroke-dasharray="12 8"/>
+<text x="1628" y="764" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">WAL</text>
+<line x1="1700" y1="1060" x2="1620" y2="1060" stroke="#8C9BAE" stroke-width="5" stroke-dasharray="12 8"/>
+<text x="1630" y="1044" text-anchor="start" font-family="Microsoft YaHei, Microsoft YaHei UI, SimHei, sans-serif" font-size="22" font-weight="500" fill="#44546A">读取</text>
+</svg>
